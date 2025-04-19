@@ -1176,31 +1176,3 @@ library
     GHC.Wasm.Web.JSON
     GHC.Wasm.Web.ReadableStream
     GHC.Wasm.Web.Types
-
-executable web-sys-hs-exe
-  import: defaults
-  hs-source-dirs: app
-  main-is: Main.hs
-  -- cabal-gild: discover app --exclude=app/Main.hs
-  other-modules:
-  ghc-options:
-    -threaded
-    -rtsopts
-    -with-rtsopts=-N
-
-  build-depends: web-sys-hs
-
-test-suite web-sys-hs-test
-  import: defaults
-  type: exitcode-stdio-1.0
-  main-is: Test.hs
-  -- cabal-gild: discover test --exclude=test/Test.hs
-  other-modules:
-  hs-source-dirs: test
-  ghc-options:
-    -threaded
-    -O2
-    -rtsopts
-    -with-rtsopts=-N
-
-  build-depends: web-sys-hs

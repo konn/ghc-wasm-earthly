@@ -1,4 +1,5 @@
 {-# LANGUAGE OverloadedRecordDot #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE PartialTypeSignatures #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# OPTIONS_GHC -Wno-partial-fields #-}
@@ -72,14 +73,25 @@ generateDummy flags loc ffi funName funType =
                     noAnn
                     [ noSSA
                         $ Match
+#if MIN_VERSION_ghc(9,12,0)
+                          NoExtField
+#else
                           noAnn
+#endif
                           ( FunRhs
                               { mc_strictness = NoSrcStrict
                               , mc_fun = funName
                               , mc_fixity = LF.Prefix
+#if MIN_VERSION_ghc(9,12,0)
+                              , mc_an = noAnn
+#endif
                               }
                           )
+#if MIN_VERSION_ghc(9,12,0)
+                          (noLocA [])
+#else
                           []
+#endif
                         $ GRHSs
                           { grhssLocalBinds = HsValBinds noAnn $ ValBinds NoAnnSortKey mempty []
                           , grhssGRHSs =

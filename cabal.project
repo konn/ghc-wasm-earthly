@@ -1,4 +1,4 @@
-with-compiler: ghc-9.8.2
+with-compiler: ghc-9.12.2
 packages:
   cloudflare-worker/cloudflare-worker.cabal
   ghc-wasm-*/*.cabal
