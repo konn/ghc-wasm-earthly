@@ -76,12 +76,14 @@ library
     Language.WASM.JSVal.Convert
     Network.Cloudflare.Worker
     Network.Cloudflare.Worker.Binding
+    Network.Cloudflare.Worker.Binding.AnalyticsEngine
     Network.Cloudflare.Worker.Binding.Assets
     Network.Cloudflare.Worker.Binding.Cache
     Network.Cloudflare.Worker.Binding.D1
     Network.Cloudflare.Worker.Binding.KV
     Network.Cloudflare.Worker.Binding.R2
     Network.Cloudflare.Worker.Binding.Service
+    Network.Cloudflare.Worker.Binding.VPC
     Network.Cloudflare.Worker.Crypto
     Network.Cloudflare.Worker.FetchAPI
     Network.Cloudflare.Worker.Handler

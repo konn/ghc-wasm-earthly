@@ -34,6 +34,7 @@ module Network.Cloudflare.Worker.Request (
   WorkerIncomingRequestCf,
   WorkerIncomingRequestCfClass,
   WorkerIncomingRequestCfFields,
+  BodyLikeClass,
 ) where
 
 import Control.Monad
