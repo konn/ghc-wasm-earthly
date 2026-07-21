@@ -35,7 +35,7 @@ frozenToVector arr = V.generate (lengthOfFrozenArray arr) (indexFrozenArray arr)
 toFrozenArray :: V.Vector (JSObject a) -> FrozenArray a
 toFrozenArray = js_freeze_sequence . toSequence
 
-foreign import javascript unsafe "$1.freeze(); $1"
+foreign import javascript unsafe "Object.freeze($1); return $1;"
   js_freeze_sequence :: Sequence a -> FrozenArray a
 
 foreign import javascript unsafe "$1.length"

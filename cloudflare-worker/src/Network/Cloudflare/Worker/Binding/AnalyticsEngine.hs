@@ -52,7 +52,7 @@ writeDataPoint engine blobs doubles index = do
   !indices <- toFrozenArray . V.singleton <$> fromHaskellByteString (coerce index)
   js_writeDataPoint engine blobsFrozen doublesFrozen indices
 
-foreign import javascript unsafe "$1.writeDataPoint($2, $3, $4)"
+foreign import javascript unsafe "$1.writeDataPoint({ blobs: $2, doubles: $3, indexes: $4 })"
   js_writeDataPoint ::
     AnalyticsEngine ->
     FrozenArray JSByteStringClass ->
